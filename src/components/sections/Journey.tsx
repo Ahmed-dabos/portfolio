@@ -27,30 +27,32 @@ export function Journey() {
           </p>
         </motion.div>
 
-        <div className="relative border-l border-border/50 ml-4 md:ml-0 md:border-none space-y-12 md:space-y-0">
-          {/* Central line for desktop */}
-          <div className="hidden md:block absolute left-1/2 top-0 bottom-0 w-px bg-border/50 -translate-x-1/2" />
+        <div className="relative ml-6 md:ml-0 space-y-10 md:space-y-0">
+          {/* Vertical line — mobile: left edge, desktop: center */}
+          <div className="absolute left-0 top-0 bottom-0 w-px bg-border/50 md:left-1/2 md:-translate-x-1/2" />
           
           {milestones.map((milestone, index) => (
-            <div key={index} className="relative flex md:justify-between items-center w-full group">
+            <div key={index} className="relative flex md:justify-between items-start w-full group">
               <div className="hidden md:block w-5/12" />
               
+              {/* Timeline node */}
               <motion.div
                 initial={{ opacity: 0, scale: 0.8 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="absolute left-[-21px] md:left-1/2 md:-translate-x-1/2 w-10 h-10 rounded-full bg-background border-2 border-border flex items-center justify-center z-10 group-hover:border-accent group-hover:shadow-[0_0_15px_rgba(6,182,212,0.3)] transition-all"
+                className="absolute left-0 -translate-x-1/2 top-6 md:left-1/2 md:-translate-x-1/2 md:top-1/2 md:-translate-y-1/2 w-10 h-10 rounded-full bg-background border-2 border-border flex items-center justify-center z-10 group-hover:border-accent group-hover:shadow-[0_0_15px_rgba(6,182,212,0.3)] transition-all"
               >
                 <div className="w-2 h-2 rounded-full bg-muted-foreground group-hover:bg-accent transition-colors" />
               </motion.div>
 
+              {/* Card */}
               <motion.div
                 initial={{ opacity: 0, x: index % 2 === 0 ? 30 : -30 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
-                className={`w-full pl-8 md:pl-0 md:w-5/12 ${
+                className={`w-full pl-10 md:pl-0 md:w-5/12 ${
                   index % 2 === 0 ? "md:text-right md:pr-12 md:mr-auto" : "md:text-left md:pl-12 md:ml-auto"
                 }`}
               >
